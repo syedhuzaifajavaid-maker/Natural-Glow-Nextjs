@@ -19,8 +19,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import CodForm from "@/components/cod-form";
 
 const steps = [
   {
@@ -73,6 +72,21 @@ const productBullets = [
   "Skin lightening complex for effective results",
 ];
 
+const productList = [
+  {
+    name: "Skin Polish Box",
+    description: "Premium packaging with improved formula",
+    image: "/skin-polish.jpg",
+    alt: "Natural Glow Skin Polish product box",
+  },
+  {
+    name: "Complete 3-Step Kit",
+    description: "Peeling Cream, Brighter Powder & Soothing Lotion",
+    image: "/product-kit.png",
+    alt: "Natural Glow Skin Polish kit with 3 bottles and box",
+  },
+];
+
 const WHATSAPP_ORDER_URL =
   "https://wa.me/923224288947?text=Hi%20I%20want%20to%20order%20Natural%20Glow%20Skin%20Polish%20Rs%201199%20COD%20-%20Please%20send%20order%20form";
 
@@ -94,22 +108,15 @@ export default function Home() {
     <div className="min-h-screen">
       {/* 1. Navbar */}
       <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-          <div
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-bold text-white shadow-md"
-            style={{ background: "linear-gradient(135deg, #D4AF37 0%, #b8962e 100%)" }}
-            aria-hidden
-          >
-            NG
-          </div>
-          <div className="min-w-0">
-            <p className="truncate font-playfair text-xl font-bold text-brand-blue sm:text-2xl">
-              Natural Glow
-            </p>
-            <p className="truncate text-xs text-gray-500 sm:text-sm">
-              Unlock Your Natural Radiance
-            </p>
-          </div>
+        <div className="mx-auto flex max-w-6xl items-center px-4 py-3 sm:px-6">
+          <Image
+            src="/logo.png"
+            alt="Natural Glow — Unlock Your Natural Radiance"
+            width={180}
+            height={80}
+            priority
+            className="h-14 w-auto object-contain sm:h-16"
+          />
         </div>
       </header>
 
@@ -244,27 +251,46 @@ export default function Home() {
 
         {/* 5. Product Details */}
         <section className="bg-white px-4 py-12 sm:px-6 sm:py-16" id="product">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-2xl bg-brand-light-blue p-6 shadow-inner">
-              <Image
-                src="/skin-polish.jpg"
-                alt="Natural Glow Skin Polish box — product details"
-                width={700}
-                height={700}
-                className="h-auto w-full rounded-xl object-contain"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
-
-            <div>
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-10 text-center">
               <h2 className="font-playfair text-3xl font-bold text-brand-blue sm:text-4xl">
                 Natural Glow Skin Polish
               </h2>
               <p className="mt-2 text-gray-600">
                 Complete professional kit with improved formula
               </p>
+            </div>
 
-              <ul className="mt-6 space-y-3">
+            <div className="mb-10 grid gap-6 sm:grid-cols-2">
+              {productList.map((product) => (
+                <Card
+                  key={product.name}
+                  className="overflow-hidden border-brand-light-blue"
+                >
+                  <div className="bg-brand-light-blue p-4">
+                    <Image
+                      src={product.image}
+                      alt={product.alt}
+                      width={600}
+                      height={600}
+                      className="h-64 w-full rounded-lg object-contain sm:h-72"
+                      sizes="(max-width: 640px) 100vw, 50vw"
+                    />
+                  </div>
+                  <CardContent className="pt-4">
+                    <h3 className="font-playfair text-lg font-bold text-brand-blue">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-gray-600">
+                      {product.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <div className="grid items-start gap-10 lg:grid-cols-2">
+              <ul className="space-y-3">
                 {productBullets.map((bullet) => (
                   <li key={bullet} className="flex items-start gap-3 text-gray-700">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-gold" />
@@ -273,20 +299,22 @@ export default function Home() {
                 ))}
               </ul>
 
-              <p className="mt-8 font-playfair text-3xl font-bold text-brand-gold">
-                Rs. 1,199
-              </p>
+              <div className="text-center lg:text-left">
+                <p className="font-playfair text-3xl font-bold text-brand-gold">
+                  Rs. 1,199
+                </p>
 
-              <Button
-                asChild
-                size="lg"
-                className="mt-4 w-full sm:w-auto"
-              >
-                <Link href="#order">
-                  <ShoppingCart />
-                  Add to Cart
-                </Link>
-              </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  className="mt-4 w-full sm:w-auto"
+                >
+                  <Link href="#order">
+                    <ShoppingCart />
+                    Add to Cart
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
         </section>
@@ -303,79 +331,7 @@ export default function Home() {
               </p>
             </div>
 
-            <Card className="border-brand-blue/10 shadow-lg">
-              <CardContent className="pt-6">
-                <form action="#" method="post" className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input
-                      id="name"
-                      name="name"
-                      type="text"
-                      placeholder="Your full name"
-                      required
-                      autoComplete="name"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      placeholder="03XX XXXXXXX"
-                      required
-                      autoComplete="tel"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="city">City</Label>
-                    <Input
-                      id="city"
-                      name="city"
-                      type="text"
-                      placeholder="Your city"
-                      required
-                      autoComplete="address-level2"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="address">Complete Address</Label>
-                    <Input
-                      id="address"
-                      name="address"
-                      type="text"
-                      placeholder="House no., street, area"
-                      required
-                      autoComplete="street-address"
-                    />
-                  </div>
-
-                  <Button type="submit" size="lg" className="mt-2 w-full">
-                    Confirm Order COD
-                  </Button>
-
-                  <p className="text-center">
-                    <a
-                      href={WHATSAPP_ORDER_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#25D366] hover:underline"
-                    >
-                      <WhatsAppIcon className="h-5 w-5" />
-                      Chat on WhatsApp
-                    </a>
-                  </p>
-
-                  <p className="text-center text-sm text-gray-500">
-                    No advance. Pay on delivery. 2–3 days delivery.
-                  </p>
-                </form>
-              </CardContent>
-            </Card>
+            <CodForm />
           </div>
         </section>
       </main>
@@ -383,18 +339,17 @@ export default function Home() {
       {/* 7. Footer */}
       <footer className="bg-brand-blue px-4 py-10 text-white sm:px-6">
         <div className="mx-auto max-w-6xl text-center">
-          <div className="mb-4 flex items-center justify-center gap-3">
-            <div
-              className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold"
-              style={{ background: "linear-gradient(135deg, #D4AF37 0%, #b8962e 100%)" }}
-            >
-              NG
+          <div className="mb-4 flex justify-center">
+            <div className="rounded-lg bg-white px-4 py-2">
+              <Image
+                src="/logo.png"
+                alt="Natural Glow — Unlock Your Natural Radiance"
+                width={160}
+                height={70}
+                className="h-12 w-auto object-contain sm:h-14"
+              />
             </div>
-            <span className="font-playfair text-2xl font-bold">Natural Glow</span>
           </div>
-          <p className="text-sm text-blue-100">
-            Unlock Your Natural Radiance
-          </p>
           <p className="mt-4 text-xs text-blue-200">
             © {new Date().getFullYear()} Natural Glow Skin Polish. All rights
             reserved.

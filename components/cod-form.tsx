@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 const WHATSAPP_ORDER_URL =
   "https://wa.me/923224288947?text=Hi%20I%20want%20to%20order%20Natural%20Glow%20Skin%20Polish%20Rs%201199%20COD%20-%20Please%20send%20order%20form";
 
-export default function CodForm() {
+export function CodForm() {
   const router = useRouter();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
